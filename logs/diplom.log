@@ -1,0 +1,84 @@
+2025-12-17T00:17:11.307+01:00  WARN 9854 --- [diplom] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=26m19s69ms).
+2025-12-17T01:48:52.519+01:00  WARN 9854 --- [diplom] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m56s214ms).
+2025-12-17T02:04:23.499+01:00  WARN 9854 --- [diplom] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m30s990ms).
+2025-12-17T03:21:30.368+01:00  WARN 9854 --- [diplom] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m36s473ms).
+2025-12-17T09:27:07.315+01:00  WARN 9854 --- [diplom] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=3m1s872ms).
+2025-12-17T10:01:06.450+01:00  WARN 9854 --- [diplom] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=20m59s39ms).
+2025-12-17T10:13:30.033+01:00  WARN 9854 --- [diplom] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=12m23s570ms).
+2025-12-17T10:41:27.106+01:00  WARN 9854 --- [diplom] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=11m26s981ms).
+2025-12-17T11:21:31.405+01:00  WARN 9854 --- [diplom] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m4s91ms).
+2025-12-17T12:22:32.054+01:00  WARN 9854 --- [diplom] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m48s782ms).
+2025-12-17T12:35:10.186+01:00  WARN 9854 --- [diplom] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=11m28s527ms).
+2025-12-17T12:42:41.876+01:00  WARN 9854 --- [diplom] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=7m1s675ms).
+2025-12-17T13:15:06.083+01:00  WARN 9854 --- [diplom] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=11m54s97ms).
+2025-12-17T13:24:12.795+01:00  WARN 9854 --- [diplom] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=8m36s673ms).
+2025-12-17T16:00:37.353+01:00  WARN 9854 --- [diplom] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=53s879ms).
+2025-12-17T16:08:57.308+01:00  WARN 9854 --- [diplom] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=7m49s912ms).
+2025-12-17T16:48:15.672+01:00  WARN 9854 --- [diplom] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m48s203ms).
+2025-12-17T16:50:49.493+01:00  WARN 9854 --- [diplom] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m33s821ms).
+2025-12-17T17:05:37.770+01:00  WARN 9854 --- [diplom] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=13m48s172ms).
+2025-12-17T17:11:10.066+01:00  WARN 9854 --- [diplom] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=5m32s297ms).
+2025-12-17T17:19:30.350+01:00  WARN 9854 --- [diplom] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2m58s492ms).
+2025-12-17T17:25:07.781+01:00  INFO 9854 --- [diplom] [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2025-12-17T17:25:08.100+01:00  INFO 9854 --- [diplom] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2025-12-17T17:25:10.879+01:00  INFO 9854 --- [diplom] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-12-17T17:25:11.002+01:00  INFO 9854 --- [diplom] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-12-17T17:25:11.062+01:00  INFO 9854 --- [diplom] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2025-12-17T17:53:30.929+01:00  INFO 23424 --- [diplom] [main] org.example.diplom.DiplomApplication     : Starting DiplomApplication using Java 17.0.9 with PID 23424 (/Users/shakurchic/Works_IT/diplom/build/classes/java/main started by shakurchic in /Users/shakurchic/Works_IT/diplom)
+2025-12-17T17:53:30.936+01:00  INFO 23424 --- [diplom] [main] org.example.diplom.DiplomApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-12-17T17:53:32.139+01:00  INFO 23424 --- [diplom] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-12-17T17:53:32.415+01:00  INFO 23424 --- [diplom] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 263 ms. Found 1 JPA repository interface.
+2025-12-17T17:53:33.027+01:00  INFO 23424 --- [diplom] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2025-12-17T17:53:33.034+01:00  INFO 23424 --- [diplom] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-12-17T17:53:33.034+01:00  INFO 23424 --- [diplom] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.41]
+2025-12-17T17:53:33.079+01:00  INFO 23424 --- [diplom] [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-12-17T17:53:33.080+01:00  INFO 23424 --- [diplom] [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2100 ms
+2025-12-17T17:53:33.196+01:00  INFO 23424 --- [diplom] [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-12-17T17:53:33.225+01:00  INFO 23424 --- [diplom] [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.15.Final
+2025-12-17T17:53:33.252+01:00  INFO 23424 --- [diplom] [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-12-17T17:53:33.488+01:00  INFO 23424 --- [diplom] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-12-17T17:53:33.504+01:00  INFO 23424 --- [diplom] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-12-17T17:53:33.637+01:00  INFO 23424 --- [diplom] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:analyzer user=SA
+2025-12-17T17:53:33.639+01:00  INFO 23424 --- [diplom] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-12-17T17:53:33.690+01:00  INFO 23424 --- [diplom] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2025-12-17T17:53:34.191+01:00  INFO 23424 --- [diplom] [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-12-17T17:53:34.227+01:00  INFO 23424 --- [diplom] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-12-17T17:53:34.735+01:00  INFO 23424 --- [diplom] [main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page template: index
+2025-12-17T17:53:34.995+01:00  INFO 23424 --- [diplom] [main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:analyzer'
+2025-12-17T17:53:35.096+01:00  INFO 23424 --- [diplom] [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2025-12-17T17:53:35.108+01:00  INFO 23424 --- [diplom] [main] org.example.diplom.DiplomApplication     : Started DiplomApplication in 4.784 seconds (process running for 6.103)
+2025-12-17T17:53:36.803+01:00  INFO 23424 --- [diplom] [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-17T17:53:36.808+01:00  INFO 23424 --- [diplom] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-12-17T17:53:36.852+01:00  INFO 23424 --- [diplom] [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 44 ms
+2025-12-17T17:54:02.486+01:00  INFO 23424 --- [diplom] [analysis-worker] org.example.diplom.ai.AiService          : Chunk URL ok, issues=1
+2025-12-17T17:54:28.034+01:00  INFO 23424 --- [diplom] [analysis-worker] org.example.diplom.ai.AiService          : Chunk HEAD returned 0 issues, rawSnippet={\n  "summary": "The HTML page contains several security-related issues.",\n  "issues": [\n    {\n      "severity": "LOW",\n      "location": "HEAD",\n      "description": "The meta tag for X-UA-Compatible is not properly closed. This can lead to XSS attacks if the content of the attribute is malicious.",\n      "recommendation": "Close the meta tag with ' />' and ensure that the content is sanitized before being set.",\n      "owasp_top10": "A03:2021-Injection",\n      "codeExample": "<meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">",\n      "fixedExample": "<meta http-equiv=\"X-UA-Compatible\
+2025-12-17T17:54:44.362+01:00  INFO 23424 --- [diplom] [analysis-worker] org.example.diplom.ai.AiService          : Chunk BODY returned 0 issues, rawSnippet={\n  "masthead": {\n    "logo": "https://i.ytimg.com/vi/2568974706/mqdefault.jpg",\n    "title": "YouTube",\n    "description": "The world's largest video-sharing platform. Watch, upload and discover videos.",\n    "icon": "https://i.ytimg.com/vi/2568974706/sddefault.jpg"\n  },\n  "masthead-skeleton-icons": {\n    "icons": [\n      "https://i.ytimg.com/vi/2568974706/mqdefault.jpg",\n      "https://i.ytimg.com/vi/2568974706/sddefault.jpg",\n      "https://i.ytimg.com/vi/2568974706/sddefault.jpg"\n    ]\n  },\n  "guide-links-primary": {\n    "links": [\n      "https://www.youtube.com/about/",\n      "https://www
+2025-12-17T17:55:03.182+01:00  INFO 23424 --- [diplom] [analysis-worker] org.example.diplom.ai.AiService          : Chunk SCRIPTS ok, issues=4
+2025-12-17T17:55:17.628+01:00  INFO 23424 --- [diplom] [analysis-worker] org.example.diplom.ai.AiService          : Chunk STYLES ok, issues=3
+2025-12-17T17:56:44.761+01:00  INFO 23424 --- [diplom] [analysis-worker] org.example.diplom.ai.AiService          : Chunk URL ok, issues=3
+2025-12-17T17:56:54.355+01:00  INFO 23424 --- [diplom] [analysis-worker] org.example.diplom.ai.AiService          : Chunk HEAD returned 0 issues, rawSnippet={\n  "summary": "The HTML page contains several security-related issues.",\n  "issues": [\n    {\n      "severity": "LOW",\n      "location": "HEAD",\n      "description": "The meta charset is set to UTF-8, which is a good practice. However, the character encoding should be consistent throughout the document for better user experience and accessibility.",\n      "recommendation": "Ensure that all content within the HTML document uses the same character encoding (e.g., UTF-8) to avoid potential rendering issues on different devices or browsers.",\n      "owasp_top10": null,\n      "codeExample": "<meta 
+2025-12-17T17:57:07.636+01:00  INFO 23424 --- [diplom] [analysis-worker] org.example.diplom.ai.AiService          : Chunk BODY ok, issues=4
+2025-12-17T17:57:20.646+01:00  INFO 23424 --- [diplom] [analysis-worker] org.example.diplom.ai.AiService          : Chunk SCRIPTS ok, issues=4
+2025-12-17T17:57:31.497+01:00  INFO 23424 --- [diplom] [analysis-worker] org.example.diplom.ai.AiService          : Chunk STYLES ok, issues=3
+2025-12-17T17:57:55.001+01:00  INFO 23424 --- [diplom] [analysis-worker] org.example.diplom.ai.AiService          : Chunk URL ok, issues=3
+2025-12-17T17:57:56.280+01:00  INFO 23424 --- [diplom] [analysis-worker] org.example.diplom.ai.AiService          : Chunk HEAD returned 0 issues, rawSnippet={\n  "summary": "The HTML page does not contain any security-related issues.",\n  "issues": []\n}
+2025-12-17T17:58:00.112+01:00  WARN 23424 --- [diplom] [analysis-worker] org.example.diplom.ai.AiService          : Chunk BODY failed: reactor.core.Exceptions$ReactiveException: java.lang.InterruptedException | rawSnippet=null
+2025-12-17T17:58:00.123+01:00  WARN 23424 --- [diplom] [analysis-worker] org.example.diplom.ai.AiService          : Chunk SCRIPTS failed: reactor.core.Exceptions$ReactiveException: java.lang.InterruptedException | rawSnippet=null
+2025-12-17T17:58:00.124+01:00  WARN 23424 --- [diplom] [analysis-worker] org.example.diplom.ai.AiService          : Chunk STYLES failed: reactor.core.Exceptions$ReactiveException: java.lang.InterruptedException | rawSnippet=null
+2025-12-17T17:58:20.125+01:00  INFO 23424 --- [diplom] [analysis-worker] org.example.diplom.ai.AiService          : Chunk URL ok, issues=3
+2025-12-17T17:58:21.718+01:00  INFO 23424 --- [diplom] [analysis-worker] org.example.diplom.ai.AiService          : Chunk HEAD returned 0 issues, rawSnippet={\n  "summary": "The HTML page does not contain any security-related issues.",\n  "issues": []\n}
+2025-12-17T17:58:24.533+01:00  WARN 23424 --- [diplom] [analysis-worker] org.example.diplom.ai.AiService          : Chunk BODY failed: reactor.core.Exceptions$ReactiveException: java.lang.InterruptedException | rawSnippet=null
+2025-12-17T17:58:24.581+01:00  WARN 23424 --- [diplom] [analysis-worker] org.example.diplom.ai.AiService          : Chunk SCRIPTS failed: reactor.core.Exceptions$ReactiveException: java.lang.InterruptedException | rawSnippet=null
+2025-12-17T17:58:24.591+01:00  WARN 23424 --- [diplom] [analysis-worker] org.example.diplom.ai.AiService          : Chunk STYLES failed: reactor.core.Exceptions$ReactiveException: java.lang.InterruptedException | rawSnippet=null
+2025-12-17T18:00:34.981+01:00  INFO 23424 --- [diplom] [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2025-12-17T18:00:35.000+01:00  INFO 23424 --- [diplom] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2025-12-17T18:00:37.113+01:00  INFO 23424 --- [diplom] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-12-17T18:00:37.132+01:00  INFO 23424 --- [diplom] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-12-17T18:00:37.140+01:00  INFO 23424 --- [diplom] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

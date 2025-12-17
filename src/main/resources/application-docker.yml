@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://db:5432/security_analyzer
+    username: security
+    password: security
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  sql:
+    init:
+      mode: never
+
+  mvc:
+    async:
+      request-timeout: 600000
+
+ai:
+  ollama:
+    base-url: http://ollama:11434
+
+    timeout:
+      seconds: 600
+
+    chunkTimeout:
+      seconds: 450

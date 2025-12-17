@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Scan History · Security Analyzer</title>
+    <style>
+        :root {
+            --bg: #f4f5fb;
+            --bg-soft: #f9fafb;
+            --bg-glass: rgba(255, 255, 255, 0.8);
+            --text-main: #0f172a;
+            --text-soft: #475569;
+            --accent: #4f46e5;
+            --accent-soft: #eef2ff;
+            --border: #e2e8f0;
+            --radius: 16px;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            background: radial-gradient(circle at top left, #e0f2fe, #eef2ff 35%, #f4f5fb 80%);
+            color: var(--text-main);
+            padding-top: 72px;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER */
+        .site-header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            backdrop-filter: blur(14px);
+            background: var(--bg-glass);
+            border-bottom: 1px solid var(--border);
+            z-index: 50;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .logo-mark {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: conic-gradient(from 180deg, #4f46e5, #8b5cf6, #06b6d4, #4f46e5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 12px;
+        }
+        .nav-link {
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 999px;
+            color: #475569;
+        }
+        .nav-link:hover {
+            background: var(--bg-soft);
+        }
+        .nav-link-active {
+            color: var(--accent);
+            background: var(--accent-soft);
+            border: 1px solid #c7d2fe;
+        }
+        .nav-cta {
+            background: var(--accent);
+            color: white;
+            padding: 7px 16px;
+            border-radius: 999px;
+            text-decoration: none;
+        }
+
+        /* PAGE */
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 6px;
+        }
+        .page-subtitle {
+            color: var(--text-soft);
+            margin-bottom: 24px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+        }
+        th {
+            padding: 12px;
+            text-align: left;
+            background: #f1f5ff;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #64748b;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+            vertical-align: middle;
+        }
+
+        .url a {
+            color: #1d4ed8;
+            text-decoration: none;
+        }
+        .url a:hover {
+            text-decoration: underline;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .sev-high { background: #fee2e2; color: #b91c1c; }
+        .sev-medium { background: #fef3c7; color: #b45309; }
+        .sev-low { background: #dcfce7; color: #15803d; }
+        .sev-none { background: #e2e8f0; color: #475569; }
+
+        .score-cell {
+            white-space: nowrap;
+            font-size: 0.9rem;
+        }
+        .score-main {
+            font-weight: 600;
+            margin-right: 6px;
+        }
+        .grade-pill {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .issues-cell {
+            font-size: 0.85rem;
+            color: #475569;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="container">
+        <div class="topbar">
+            <div class="logo">
+                <div class="logo-mark">🛡</div>
+                Security Analyzer
+            </div>
+            <nav class="nav">
+                <a href="/#hero" class="nav-link">Overview</a>
+                <a href="/#features" class="nav-link">Features</a>
+                <a href="/#analyzer" class="nav-link">Live Scanner</a>
+                <a href="/#pricing" class="nav-link">Pricing</a>
+                <a href="/#faq" class="nav-link">FAQ</a>
+                <a href="/history" class="nav-link nav-link-active">History</a>
+                <a href="/#analyzer" class="nav-cta">Start Scan</a>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <h1>Scan History</h1>
+        <p class="page-subtitle">
+            All previously analyzed URLs with their risk level, security score and timestamps.
+        </p>
+
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>URL</th>
+                <th>Date</th>
+                <th>Risk</th>
+                <th>Score</th>
+                <th>Issues (H/M/L)</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="item : ${items}">
+                <td>
+                    <a th:href="@{'/history/' + ${item.id}}"
+                       style="color: var(--accent); text-decoration: none;">
+                        <span th:text="${item.id}">0</span>
+                    </a>
+                </td>
+
+                <td class="url">
+                    <a th:href="${item.url}"
+                       th:text="${item.url}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                    </a>
+                </td>
+
+                <td th:text="${#temporals.format(item.scannedAt, 'yyyy-MM-dd HH:mm')}">---</td>
+
+                <td>
+                    <span th:switch="${item.riskLevel}">
+                        <span th:case="'HIGH'" class="badge sev-high">HIGH</span>
+                        <span th:case="'MEDIUM'" class="badge sev-medium">MEDIUM</span>
+                        <span th:case="'LOW'" class="badge sev-low">LOW</span>
+                        <span th:case="*" class="badge sev-none"
+                              th:text="${item.riskLevel}">NONE</span>
+                    </span>
+                </td>
+
+                <td class="score-cell">
+                    <span class="score-main"
+                          th:text="${item.score != null} ? ${item.score} : '–'">–</span>
+                    <span th:if="${item.grade != null}"
+                          class="grade-pill"
+                          th:text="${item.grade}">B+</span>
+                </td>
+
+                <td class="issues-cell">
+                    <span th:text="${item.highCount}">0</span> /
+                    <span th:text="${item.mediumCount}">0</span> /
+                    <span th:text="${item.lowCount}">0</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+</body>
+</html>

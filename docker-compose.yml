@@ -1,0 +1,49 @@
+version: "3.9"
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+
+  # === Spring Boot  ===
+  app:
+    build: .
+    container_name: security-analyzer-app
+    restart: unless-stopped
+    depends_on:
+      - db
+      - ollama
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+
+      OLLAMA_BASE_URL: http://ollama:11434
+
+      # Postgres
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/security_analyzer
+      SPRING_DATASOURCE_USERNAME: security
+      SPRING_DATASOURCE_PASSWORD: security
+      SPRING_MVC_ASYNC_REQUEST_TIMEOUT: 600000
+
+
+  db:
+    image: postgres:16-alpine
+    container_name: security-analyzer-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: security_analyzer
+      POSTGRES_USER: security
+      POSTGRES_PASSWORD: security
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:
+  ollama-data:
+

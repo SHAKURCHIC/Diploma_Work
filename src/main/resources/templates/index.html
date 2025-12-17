@@ -1,0 +1,2146 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Security Analyzer – AI-Powered Web Vulnerability Scanner</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-css.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-html.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <style>
+        :root{
+            --gap:12px;
+            --border:#e0e3ee;
+            --border-soft:#e5e7eb;
+            --muted:#6b7280;
+            --brand:#4f46e5;
+            --brand-soft:#eef2ff;
+            --accent:#06b6d4;
+            --accent-soft:#e0fbff;
+            --bg:#f4f5fb;
+            --bg-elevated:#ffffff;
+            --bg-soft:#f9fafb;
+            --text-main:#020617;
+            --text-soft:#1f2933;
+            --text-muted:#6b7280;
+            --radius-lg:20px;
+            --radius-md:14px;
+        }
+
+        html{ scroll-behavior:smooth; }
+
+        body{
+            margin:0;
+            font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial,'Noto Sans',sans-serif;
+            background:
+                    radial-gradient(circle at top left, #e0f2fe 0, #eef2ff 30%, transparent 55%),
+                    radial-gradient(circle at top right, #f5f3ff 0, #f9fafb 35%, #f4f5fb 80%);
+            color:var(--text-main);
+            padding-top:72px;
+        }
+
+        .container{
+            max-width:1180px;
+            margin:0 auto;
+            padding:0 20px;
+        }
+
+        .site-header{
+            position:fixed;
+            top:0;
+            left:0;
+            right:0;
+            z-index:1000;
+            backdrop-filter:blur(16px);
+            background:linear-gradient(
+                    to right,
+                    rgba(250,250,255,0.96),
+                    rgba(239,246,255,0.96)
+            );
+            border-bottom:1px solid rgba(226,232,240,0.9);
+        }
+        .topbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:16px;
+            padding:10px 0;
+        }
+        .logo{
+            display:flex;
+            align-items:center;
+            gap:8px;
+            color:var(--text-main);
+            font-weight:600;
+            font-size:1rem;
+        }
+        .logo-mark{
+            width:26px;
+            height:26px;
+            border-radius:999px;
+            background:conic-gradient(from 180deg at 50% 50%,#4f46e5,#a855f7,#06b6d4,#4f46e5);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:white;
+            font-size:14px;
+            box-shadow:0 0 0 1px rgba(15,23,42,0.05),0 10px 25px rgba(79,70,229,0.4);
+        }
+        .nav{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            flex-wrap:wrap;
+        }
+        .nav-link{
+            text-decoration:none;
+            font-size:.88rem;
+            padding:6px 11px;
+            border-radius:999px;
+            border:1px solid transparent;
+            color:#4b5563;
+            transition:.15s ease;
+        }
+        .nav-link:hover{
+            border-color:#e5e7eb;
+            background:#f9fafb;
+        }
+        .nav-link-active{
+            border-color:#c4b5fd;
+            background:linear-gradient(135deg,#eef2ff,#e0f2fe);
+            color:#4338ca;
+        }
+        .nav-cta{
+            background:linear-gradient(135deg,#4f46e5,#6366f1);
+            color:#ffffff;
+            border-radius:999px;
+            padding:7px 14px;
+            font-size:.88rem;
+            border:1px solid #4f46e5;
+            text-decoration:none;
+            box-shadow:0 12px 30px rgba(79,70,229,0.45);
+            display:inline-flex;
+            align-items:center;
+            gap:6px;
+        }
+        .nav-cta:hover{ filter:brightness(1.05); }
+
+        main section{ padding:64px 0; }
+        @media (max-width:768px){
+            main section{ padding:44px 0; }
+        }
+
+        #hero{
+            background:
+                    radial-gradient(circle at top left,#dbeafe 0,#eef2ff 45%,transparent 75%),
+                    linear-gradient(to bottom,#f9fafb 0,#f4f5fb 100%);
+        }
+        #trusted{
+            background:linear-gradient(to right,rgba(239,246,255,0.7),rgba(236,252,255,0.7));
+        }
+        #features{
+            background:linear-gradient(135deg,#eef2ff,#f9fafb);
+        }
+        #how{ background:#f9fafb; }
+        #analyzer{
+            background:radial-gradient(circle at top,#e0f2fe 0,#f9fafb 55%,#f4f5fb 100%);
+        }
+        #who{
+            background:linear-gradient(135deg,#fdf2ff,#eef2ff);
+        }
+        #pricing{
+            background:linear-gradient(135deg,#eef2ff,#e0f2fe);
+        }
+        #faq{ background:#f9fafb; }
+
+        .hero-inner{
+            display:grid;
+            grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+            gap:40px;
+            align-items:center;
+        }
+        @media (max-width:900px){
+            .hero-inner{ grid-template-columns:1fr; }
+        }
+        .hero-eyebrow{
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            padding:4px 10px;
+            border-radius:999px;
+            background:rgba(224,242,254,0.95);
+            border:1px solid #bae6fd;
+            font-size:.78rem;
+            color:#0369a1;
+            margin-bottom:12px;
+            box-shadow:0 8px 18px rgba(59,130,246,0.15);
+        }
+        .hero-eyebrow span:first-child{
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            width:18px;
+            height:18px;
+            border-radius:999px;
+            background:#22c55e;
+            color:#022c22;
+            font-size:.7rem;
+            font-weight:600;
+        }
+        .hero-title{
+            font-size:clamp(2.3rem,3.9vw,3.1rem);
+            line-height:1.02;
+            font-weight:750;
+            letter-spacing:-0.04em;
+            margin:0 0 16px 0;
+            color:var(--text-main);
+        }
+        .hero-subtitle{
+            font-size:1rem;
+            color:var(--text-soft);
+            max-width:540px;
+            margin:0 0 20px 0;
+        }
+        .hero-badges{
+            display:flex;
+            flex-wrap:wrap;
+            gap:10px;
+            margin-bottom:20px;
+            font-size:.8rem;
+            color:var(--text-soft);
+        }
+        .hero-badge{
+            padding:4px 9px;
+            border-radius:999px;
+            background:linear-gradient(135deg,#eef2ff,#e0f2fe);
+            border:1px solid #d4d4ff;
+            color:#3730a3;
+        }
+        .hero-cta-row{
+            display:flex;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:10px;
+            margin-bottom:10px;
+        }
+        .btn-primary{
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            padding:9px 16px;
+            border-radius:999px;
+            border:none;
+            cursor:pointer;
+            background:linear-gradient(135deg,#4f46e5,#6366f1);
+            color:#ffffff;
+            font-size:.92rem;
+            font-weight:500;
+            text-decoration:none;
+            box-shadow:0 20px 45px rgba(79,70,229,0.6);
+        }
+        .btn-primary:hover{ filter:brightness(1.04); }
+        .btn-ghost{
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            padding:8px 14px;
+            border-radius:999px;
+            border:1px solid rgba(148,163,184,0.6);
+            background:rgba(255,255,255,0.9);
+            color:#111827;
+            font-size:.9rem;
+            text-decoration:none;
+            box-shadow:0 6px 14px rgba(15,23,42,0.08);
+        }
+        .btn-ghost:hover{ background:#f9fafb; }
+        .hero-hint{
+            font-size:.8rem;
+            color:var(--text-muted);
+        }
+        .hero-metrics{
+            display:flex;
+            flex-wrap:wrap;
+            gap:18px;
+            margin-top:22px;
+        }
+        .hero-metric{
+            font-size:.8rem;
+            color:var(--text-muted);
+        }
+        .hero-metric strong{
+            display:block;
+            font-size:1rem;
+            color:var(--text-soft);
+        }
+
+        .hero-right{ position:relative; }
+        .hero-card{
+            background:radial-gradient(circle at top left,#eef2ff,#ffffff);
+            border-radius:var(--radius-lg);
+            border:1px solid rgba(199,210,254,0.9);
+            padding:16px;
+            box-shadow:
+                    0 24px 55px rgba(15,23,42,0.28),
+                    0 0 0 1px rgba(129,140,248,0.5);
+            position:relative;
+            overflow:hidden;
+        }
+        .hero-card::before{
+            content:'';
+            position:absolute;
+            inset:-40%;
+            opacity:0.16;
+            background:
+                    radial-gradient(circle at 10% 0,#22c55e 0,transparent 40%),
+                    radial-gradient(circle at 80% 120%,#06b6d4 0,transparent 45%);
+            pointer-events:none;
+        }
+        .hero-card > *{ position:relative; z-index:1; }
+
+        .hero-card-header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:10px;
+        }
+        .hero-card-label{
+            font-size:.82rem;
+            color:var(--text-soft);
+        }
+        .hero-card-tag{
+            font-size:.72rem;
+            padding:3px 7px;
+            border-radius:999px;
+            background:#eef2ff;
+            border:1px solid #c7d2fe;
+            color:#4338ca;
+        }
+        .hero-mini-metrics{
+            display:grid;
+            grid-template-columns:repeat(3,minmax(0,1fr));
+            gap:8px;
+            margin-bottom:10px;
+        }
+        .hero-mini-card{
+            padding:7px 8px;
+            border-radius:12px;
+            background:rgba(15,23,42,0.04);
+            border:1px solid rgba(148,163,184,0.4);
+            backdrop-filter:blur(8px);
+        }
+        .hero-mini-label{
+            font-size:.7rem;
+            color:var(--text-muted);
+        }
+        .hero-mini-value{
+            font-size:.95rem;
+            color:var(--text-main);
+            font-weight:500;
+        }
+        .hero-code{
+            margin-top:8px;
+            font-family:Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+            font-size:.8rem;
+            background:#020617;
+            border-radius:12px;
+            border:1px solid #020617;
+            padding:10px;
+            color:#e5e7eb;
+            max-height:180px;
+            overflow:auto;
+            box-shadow:0 16px 40px rgba(15,23,42,0.8);
+        }
+        .hero-code-line span.key{ color:#93c5fd; }
+        .hero-code-line span.tag{ color:#facc15; }
+
+        #trusted{
+            color:var(--text-muted);
+            padding-top:18px;
+            padding-bottom:8px;
+        }
+        .trusted-inner{
+            display:flex;
+            flex-wrap:wrap;
+            align-items:center;
+            gap:16px;
+            font-size:.8rem;
+        }
+        .trusted-label{ color:#6b7280; }
+        .trusted-logos{
+            display:flex;
+            flex-wrap:wrap;
+            gap:10px;
+        }
+        .trusted-pill{
+            padding:6px 10px;
+            border-radius:999px;
+            border:1px solid rgba(148,163,184,0.6);
+            color:#111827;
+            font-size:.8rem;
+            background:rgba(255,255,255,0.9);
+            box-shadow:0 6px 16px rgba(15,23,42,0.1);
+        }
+
+        .section-head{ margin-bottom:24px; }
+        .section-kicker{
+            font-size:.8rem;
+            text-transform:uppercase;
+            letter-spacing:.14em;
+            color:#9ca3af;
+            margin-bottom:6px;
+        }
+        .section-title{
+            margin:0 0 6px 0;
+            font-size:1.5rem;
+            color:var(--text-main);
+            letter-spacing:-0.03em;
+        }
+        .section-subtitle{
+            color:var(--text-soft);
+            max-width:540px;
+            font-size:.95rem;
+        }
+
+        .features-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+            gap:18px;
+        }
+        .feature-card{
+            border-radius:var(--radius-md);
+            border:1px solid var(--border-soft);
+            background:rgba(255,255,255,0.96);
+            padding:16px;
+            box-shadow:0 10px 30px rgba(15,23,42,0.08);
+            display:flex;
+            flex-direction:column;
+            gap:8px;
+        }
+        .feature-card:nth-child(2){
+            border-color:#c4b5fd;
+            background:linear-gradient(145deg,#f5f3ff,#eff6ff);
+            box-shadow:0 18px 40px rgba(79,70,229,0.35);
+        }
+        .feature-card:nth-child(3){
+            background:linear-gradient(145deg,#ecfeff,#eef2ff);
+        }
+        .feature-icon{
+            width:32px;
+            height:32px;
+            border-radius:12px;
+            background:linear-gradient(135deg,#4f46e5,#06b6d4);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:18px;
+            margin-bottom:2px;
+            color:#f9fafb;
+            box-shadow:0 10px 24px rgba(37,99,235,0.55);
+        }
+        .feature-card h3{
+            margin:0;
+            font-size:1rem;
+            color:var(--text-main);
+        }
+        .feature-card p{
+            margin:0;
+            font-size:.9rem;
+            color:var(--text-soft);
+        }
+        .feature-tag{
+            margin-top:4px;
+            font-size:.8rem;
+            color:#4f46e5;
+        }
+
+        .steps-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+            gap:16px;
+        }
+        .step-card{
+            border-radius:var(--radius-md);
+            border:1px solid #e5e7eb;
+            background:rgba(255,255,255,0.95);
+            padding:14px;
+            box-shadow:0 8px 22px rgba(15,23,42,0.06);
+        }
+        .step-badge{
+            font-size:.7rem;
+            text-transform:uppercase;
+            letter-spacing:.12em;
+            color:#4f46e5;
+            margin-bottom:4px;
+        }
+        .step-title{
+            font-size:.95rem;
+            margin:0 0 4px 0;
+            color:var(--text-main);
+        }
+        .step-body{
+            font-size:.85rem;
+            color:var(--text-soft);
+            margin:0;
+        }
+
+        #analyzer .section-head{ margin-bottom:16px; }
+
+        .url-form{
+            display:flex;
+            gap:8px;
+            margin-bottom:12px;
+        }
+        .url-form input[type="text"]{
+            flex:1;
+            padding:.65rem .85rem;
+            border:1px solid #cbd5f5;
+            border-radius:999px;
+            background:#ffffff;
+            color:var(--text-main);
+            font-size:.9rem;
+            box-shadow:0 8px 20px rgba(129,140,248,0.25);
+        }
+        .url-form input[type="text"]::placeholder{ color:#9ca3af; }
+        .url-form button{
+            padding:.65rem .95rem;
+            border-radius:999px;
+            border:1px solid #4f46e5;
+            background:linear-gradient(135deg,#4f46e5,#6366f1);
+            color:#ffffff;
+            cursor:pointer;
+            font-size:.9rem;
+            font-weight:500;
+            white-space:nowrap;
+            box-shadow:0 14px 34px rgba(79,70,229,0.55);
+        }
+        .url-form button:hover{ filter:brightness(1.04); }
+
+        .error{color:#b91c1c}
+        .notice{
+            padding:.75rem 1rem;
+            background:#fffbeb;
+            border:1px solid #facc15;
+            border-radius:.75rem;
+            margin-top:8px;
+            color:#854d0e;
+            font-size:.86rem;
+        }
+
+        .workbench{
+            display:grid;
+            grid-template-columns:1.15fr 0.85fr;
+            gap:var(--gap);
+            align-items:start;
+            overflow:hidden;
+            margin-top:12px;
+        }
+        @media (max-width:1024px){
+            .workbench{grid-template-columns:1fr}
+        }
+
+        .panel{
+            border:1px solid var(--border);
+            border-radius:var(--radius-lg);
+            padding:14px;
+            background:linear-gradient(145deg,rgba(255,255,255,0.98),rgba(243,244,255,0.98));
+            overflow:hidden;
+            box-shadow:0 12px 30px rgba(15,23,42,0.12);
+        }
+        .panel h2{margin:0 0 8px 0;color:var(--text-main);font-size:1rem}
+        .panel h3{margin:16px 0 6px;color:var(--text-main);font-size:.95rem}
+
+        .toolbar{
+            display:flex;
+            gap:var(--gap);
+            flex-wrap:wrap;
+            align-items:center;
+            margin-bottom:8px;
+        }
+
+        .analyze-btn{
+            padding:.5rem .9rem;
+            border-radius:999px;
+            border:1px solid #4f46e5;
+            background:#4f46e5;
+            color:#ffffff;
+            cursor:pointer;
+            font-size:.84rem;
+            box-shadow:0 10px 26px rgba(79,70,229,0.4);
+        }
+        .analyze-btn#exportJson,
+        .analyze-btn#exportMd{
+            background:#ffffff;
+            border-color:#e5e7eb;
+            color:#374151;
+            box-shadow:none;
+        }
+
+        .tabs{display:flex;gap:6px;flex-wrap:wrap}
+        .tab{
+            padding:.35rem .7rem;
+            border-radius:999px;
+            border:1px solid #e5e7eb;
+            background:#f9fafb;
+            cursor:pointer;
+            color:#4b5563;
+            font-size:.8rem;
+        }
+        .tab.active{
+            background:linear-gradient(135deg,#4f46e5,#6366f1);
+            color:#ffffff;
+            border-color:#4f46e5;
+            box-shadow:0 6px 18px rgba(79,70,229,0.4);
+        }
+
+        .wrap-toggle{
+            display:flex;
+            align-items:center;
+            gap:6px;
+            margin-left:auto;
+            color:#4b5563;
+            font-size:.8rem;
+        }
+
+        .code-pane{display:none}
+        .code-pane.active{display:block}
+
+        pre{
+            margin:0;
+            max-height:420px;
+            overflow:auto;
+            border:1px solid #020617;
+            border-radius:12px;
+            padding:10px;
+            max-width:100%;
+            box-sizing:border-box;
+            background:#020617;
+        }
+        pre code{
+            display:block;
+            white-space:pre;
+            overflow-wrap:anywhere;
+            word-break:break-word;
+            max-width:100%;
+            font-size:.8rem;
+            color:#e5e7eb;
+        }
+        .soft-wrap pre code{white-space:pre-wrap;}
+
+        .block-title{
+            display:flex;
+            align-items:center;
+            gap:8px;
+            color:#4b5563;
+            margin:10px 0 6px;
+            font-size:.85rem;
+        }
+        .block-title small{color:#9ca3af}
+
+        .sidebar .header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:6px;
+        }
+        .sidebar h2{ font-size:.95rem; }
+        .filters{
+            display:flex;
+            gap:6px;
+            flex-wrap:wrap;
+            margin-bottom:8px;
+        }
+        .filter{
+            padding:.3rem .6rem;
+            border-radius:999px;
+            border:1px solid #e5e7eb;
+            background:#f9fafb;
+            cursor:pointer;
+            color:#4b5563;
+            font-size:.78rem;
+        }
+        .filter.active{
+            background:linear-gradient(135deg,#4f46e5,#6366f1);
+            color:#ffffff;
+            border-color:#4f46e5;
+            box-shadow:0 6px 16px rgba(79,70,229,0.4);
+        }
+        .issues{
+            list-style:none;
+            padding:0;
+            margin:0;
+            display:flex;
+            flex-direction:column;
+            gap:8px;
+        }
+        .issue{
+            border:1px solid #e5e7eb;
+            border-radius:12px;
+            padding:8px;
+            background:rgba(249,250,251,0.98);
+        }
+        .issue .meta{
+            display:flex;
+            gap:8px;
+            flex-wrap:wrap;
+            font-size:.78rem;
+            color:#6b7280;
+            margin-bottom:6px;
+        }
+        .sev{font-weight:600}
+        .sev[data-s="HIGH"]{color:#b91c1c}
+        .sev[data-s="MEDIUM"]{color:#b45309}
+        .sev[data-s="LOW"]{color:#15803d}
+        .issue .desc{
+            margin:0 0 4px;
+            font-size:.85rem;
+            color:var(--text-main);
+        }
+        .issue .rec{
+            margin:0;
+            color:var(--text-soft);
+            font-size:.82rem;
+        }
+        .counter{
+            color:#4b5563;
+            font-size:.8rem;
+        }
+        .copy-btn{
+            margin-top:.4rem;
+            padding:4px 8px;
+            font-size:.75rem;
+            border-radius:999px;
+            border:1px solid #e5e7eb;
+            background:#ffffff;
+            color:#4b5563;
+            cursor:pointer;
+        }
+
+        .advice{
+            border:1px dashed #e5e7eb;
+            border-radius:12px;
+            padding:8px;
+            margin-top:8px;
+            background:#f9fafb;
+        }
+        .advice h3{
+            margin:0 0 6px 0;
+            font-size:.9rem;
+            color:var(--text-main);
+        }
+        .advice .tip{
+            padding:8px;
+            border:1px solid #e5e7eb;
+            border-radius:8px;
+            margin-top:6px;
+            background:#ffffff;
+        }
+        .advice .tip .meta{
+            font-size:.8rem;
+            color:#4f46e5;
+            margin-bottom:4px;
+        }
+        .advice .empty{
+            color:#6b7280;
+            font-size:.84rem;
+        }
+
+        .loader-overlay{
+            position:fixed;
+            inset:0;
+            background:rgba(15,23,42,0.15);
+            display:none;
+            align-items:center;
+            justify-content:center;
+            z-index:9999;
+            backdrop-filter:blur(6px);
+        }
+        .loader{
+            width:280px;
+            max-width:90vw;
+            background:linear-gradient(145deg,#ffffff,#eef2ff);
+            border:1px solid #e5e7eb;
+            border-radius:16px;
+            box-shadow:0 22px 60px rgba(15,23,42,.35);
+            padding:18px;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:12px;
+            text-align:center;
+        }
+        .donut{
+            width:56px;
+            height:56px;
+            border-radius:50%;
+            border:6px solid #e5e7eb;
+            border-top-color:#4f46e5;
+            animation:spin 1s linear infinite;
+        }
+        @keyframes spin{ to { transform: rotate(360deg); } }
+        .progress-wrap{width:100%}
+        .progress-bar{
+            width:100%;
+            height:10px;
+            border-radius:999px;
+            background:#f3f4f6;
+            overflow:hidden;
+            border:1px solid #e5e7eb;
+        }
+        .progress-bar > i{
+            display:block;
+            height:100%;
+            width:0%;
+            background:linear-gradient(90deg,#4f46e5,#06b6d4);
+            transition:width .25s ease;
+        }
+        .progress-meta{
+            display:flex;
+            justify-content:space-between;
+            width:100%;
+            color:#4b5563;
+            font-size:.8rem;
+        }
+        .loader h3{
+            margin:0;
+            font-size:1rem;
+            color:var(--text-main);
+        }
+        .loader p{
+            margin:0;
+            color:#6b7280;
+            font-size:.85rem;
+        }
+
+        .metrics-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+            gap:12px;
+            margin-top:8px;
+        }
+        .metric-card{
+            border:1px solid #e5e7eb;
+            border-radius:12px;
+            padding:10px;
+            background:#ffffff;
+        }
+        .metric-label{
+            font-size:.8rem;
+            color:#6b7280;
+            margin-bottom:4px;
+        }
+        .metric-value{
+            font-size:1.2rem;
+            font-weight:600;
+            color:var(--text-main);
+        }
+        .metric-sub{
+            font-size:.78rem;
+            color:#6b7280;
+        }
+        .charts-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+            gap:16px;
+            margin-top:14px;
+        }
+        .charts-grid h3{
+            font-size:.9rem;
+            color:var(--text-main);
+        }
+
+        .who-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+            gap:18px;
+        }
+        .who-card{
+            border-radius:var(--radius-md);
+            border:1px solid rgba(216,180,254,0.7);
+            background:linear-gradient(145deg,#fdf4ff,#eef2ff);
+            padding:14px;
+            font-size:.87rem;
+            color:var(--text-soft);
+            box-shadow:0 10px 26px rgba(147,51,234,0.25);
+        }
+        .who-card h3{
+            margin:0 0 4px 0;
+            font-size:.95rem;
+            color:var(--text-main);
+        }
+        .who-tag{
+            font-size:.75rem;
+            color:#7c3aed;
+            margin-bottom:4px;
+        }
+
+        .pricing-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+            gap:18px;
+        }
+        .pricing-card{
+            border-radius:var(--radius-lg);
+            border:1px solid #e5e7eb;
+            background:rgba(255,255,255,0.96);
+            padding:16px;
+            box-shadow:0 10px 28px rgba(15,23,42,0.18);
+        }
+        .pricing-name{
+            font-size:.98rem;
+            font-weight:600;
+            margin-bottom:2px;
+            color:var(--text-main);
+        }
+        .pricing-price{
+            font-size:1.2rem;
+            font-weight:600;
+            margin-bottom:4px;
+            color:var(--text-main);
+        }
+        .pricing-note{
+            font-size:.78rem;
+            color:#6b7280;
+            margin-bottom:8px;
+        }
+        .pricing-features{
+            list-style:none;
+            padding:0;
+            margin:0 0 10px 0;
+            font-size:.82rem;
+            color:var(--text-soft);
+        }
+        .pricing-features li{ margin-bottom:4px; }
+        .pricing-popular{
+            border-color:#c4b5fd;
+            box-shadow:0 18px 48px rgba(79,70,229,0.45);
+            background:linear-gradient(145deg,#eef2ff,#e0f2fe);
+        }
+        .pricing-badge{
+            display:inline-block;
+            font-size:.7rem;
+            padding:3px 7px;
+            border-radius:999px;
+            background:#4f46e5;
+            color:#ffffff;
+            margin-bottom:6px;
+        }
+        .pricing-button{
+            display:inline-flex;
+            align-items:center;
+            gap:6px;
+            padding:7px 12px;
+            border-radius:999px;
+            border:1px solid #4f46e5;
+            background:#4f46e5;
+            color:#ffffff;
+            font-size:.8rem;
+            text-decoration:none;
+        }
+        .pricing-button.secondary{
+            background:#ffffff;
+            border-color:#e5e7eb;
+            color:#374151;
+        }
+
+        .faq-list{ max-width:700px; }
+        .faq-item{
+            border-top:1px solid #e5e7eb;
+            padding:10px 0;
+        }
+        .faq-q{
+            font-size:.9rem;
+            font-weight:500;
+            margin-bottom:4px;
+            color:var(--text-main);
+        }
+        .faq-a{
+            font-size:.85rem;
+            color:var(--text-soft);
+        }
+
+        footer{
+            background:linear-gradient(to right,#eef2ff,#e0f2fe);
+            border-top:1px solid #e5e7eb;
+            padding:14px 0 20px 0;
+            color:#4b5563;
+            font-size:.78rem;
+        }
+        .footer-inner{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:10px;
+            flex-wrap:wrap;
+        }
+        .footer-links{
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+        }
+        .footer-links a{
+            color:#4b5563;
+            text-decoration:none;
+            font-size:.78rem;
+        }
+        .footer-links a:hover{ color:#111827; }
+
+        @media (max-width:640px){
+            .url-form{
+                flex-direction:column;
+                align-items:stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container">
+        <div class="topbar">
+            <div class="logo">
+                <div class="logo-mark">🛡</div>
+                <span>Security Analyzer</span>
+            </div>
+            <nav class="nav">
+                <a href="#hero" class="nav-link nav-link-active">Overview</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#analyzer" class="nav-link">Live Scanner</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+                <a href="/history" class="nav-link">Scan History</a>
+                <a href="#analyzer" class="nav-cta">Start scanning</a>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section id="hero">
+        <div class="container">
+            <div class="hero-inner">
+                <div class="hero-left">
+                    <div class="hero-eyebrow">
+                        <span>●</span>
+                        <span>AI-assisted OWASP Top 10 security review</span>
+                    </div>
+                    <h1 class="hero-title">
+                        Catch critical web vulnerabilities<br>before attackers do.
+                    </h1>
+                    <p class="hero-subtitle">
+                        Security Analyzer inspects your HTML, JavaScript and CSS using
+                        heuristics and AI, maps findings to OWASP Top 10, and returns
+                        actionable code-level fixes – in seconds.
+                    </p>
+                    <div class="hero-badges">
+                        <span class="hero-badge">⚡ Real-time streaming analysis</span>
+                        <span class="hero-badge">🧠 Works with local LLMs (Ollama)</span>
+                        <span class="hero-badge">🕵️ Code examples for every issue</span>
+                    </div>
+                    <div class="hero-cta-row">
+                        <a href="#analyzer" class="btn-primary">
+                            <span>Run a free scan</span> <span>→</span>
+                        </a>
+                        <a href="#how" class="btn-ghost">
+                            See how it works
+                        </a>
+                    </div>
+                    <div class="hero-hint">
+                        No signup required • Analyze any public URL • Built for developers & security teams
+                    </div>
+                    <div class="hero-metrics">
+                        <div class="hero-metric">
+                            <strong>200+ issues</strong>
+                            categorized across OWASP Top 10
+                        </div>
+                        <div class="hero-metric">
+                            <strong>&lt; 20 sec</strong>
+                            average time to first result
+                        </div>
+                        <div class="hero-metric">
+                            <strong>Full JSON / MD</strong>
+                            export-ready security report
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div class="hero-card">
+                        <div class="hero-card-header">
+                            <div class="hero-card-label">Live vulnerability snapshot</div>
+                            <div class="hero-card-tag">AI + heuristics</div>
+                        </div>
+                        <div class="hero-mini-metrics">
+                            <div class="hero-mini-card">
+                                <div class="hero-mini-label">Security score</div>
+                                <div class="hero-mini-value">72 / 100</div>
+                            </div>
+                            <div class="hero-mini-card">
+                                <div class="hero-mini-label">Issues (H/M/L)</div>
+                                <div class="hero-mini-value">3 / 7 / 11</div>
+                            </div>
+                            <div class="hero-mini-card">
+                                <div class="hero-mini-label">OWASP coverage</div>
+                                <div class="hero-mini-value">6 / 10</div>
+                            </div>
+                        </div>
+                        <div class="hero-code">
+                            <div class="hero-code-line"><span class="key">// XSS in user profile widget</span></div>
+                            <div class="hero-code-line">
+                                <span class="tag">&lt;div</span> class="user-name" <span class="key">id=</span>"name"&gt;
+                                &lt;script&gt;alert(document.cookie)&lt;/script&gt;
+                                <span class="tag">&lt;/div&gt;</span>
+                            </div>
+                            <br>
+                            <div class="hero-code-line">Severity: HIGH • Location: BODY • OWASP: A03:2021 - Injection</div>
+                            <div class="hero-code-line">
+                                Fix: escape untrusted user input and use a safe templating engine
+                                instead of <span class="key">innerHTML</span>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="trusted">
+        <div class="container">
+            <div class="trusted-inner">
+                <div class="trusted-label">Trusted by engineering teams at</div>
+                <div class="trusted-logos">
+                    <div class="trusted-pill">Acme Cloud</div>
+                    <div class="trusted-pill">BlueShield Bank</div>
+                    <div class="trusted-pill">NextGen Commerce</div>
+                    <div class="trusted-pill">Nova SaaS Studio</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-kicker">Why Security Analyzer</div>
+                <h2 class="section-title">Deep web security visibility, without the manual work.</h2>
+                <p class="section-subtitle">
+                    Point Security Analyzer at any public page, and get a structured, AI-augmented
+                    security review: OWASP mapping, severity scoring, and ready-to-apply code snippets.
+                </p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>AI-assisted code review</h3>
+                    <p>
+                        Combine deterministic heuristics with local LLMs (via Ollama) to detect subtle
+                        security issues that static regex-based scanners often miss.
+                    </p>
+                    <div class="feature-tag">LLM-ready · Model-agnostic · Developer-friendly</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡</div>
+                    <h3>OWASP Top 10 aware</h3>
+                    <p>
+                        Every issue is mapped to the closest OWASP Top 10 category, with a concise
+                        explanation of the risk and how to mitigate it in your codebase.
+                    </p>
+                    <div class="feature-tag">Aligned with OWASP · Clear remediation steps</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Actionable analytics</h3>
+                    <p>
+                        Visualize risk across HEAD, BODY, SCRIPTS and STYLES, track severity distribution,
+                        and export a full JSON or Markdown report for audits or pull requests.
+                    </p>
+                    <div class="feature-tag">Charts · Score · Export</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3>Built for automation</h3>
+                    <p>
+                        The report payload is designed to be consumed by CI pipelines, internal dashboards
+                        or ticketing systems, making security checks part of your delivery flow.
+                    </p>
+                    <div class="feature-tag">CI/CD friendly · Machine-readable JSON</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-kicker">How it works</div>
+                <h2 class="section-title">From URL to security insights in four steps.</h2>
+                <p class="section-subtitle">
+                    Under the hood, Security Analyzer parses the page, splits it into logical blocks,
+                    feeds them through heuristics and AI, then aggregates the results into a single,
+                    structured report.
+                </p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-badge">Step 1</div>
+                    <h3 class="step-title">Fetch & normalize the page</h3>
+                    <p class="step-body">
+                        The URL is fetched and split into HEAD, BODY, inline STYLES and SCRIPTS.
+                        We only store truncated fragments needed for analysis.
+                    </p>
+                </div>
+                <div class="step-card">
+                    <div class="step-badge">Step 2</div>
+                    <h3 class="step-title">Apply security heuristics</h3>
+                    <p class="step-body">
+                        Quick heuristics look for dangerous patterns: inline event handlers, unsafe
+                        cookie usage, missing security headers and more.
+                    </p>
+                </div>
+                <div class="step-card">
+                    <div class="step-badge">Step 3</div>
+                    <h3 class="step-title">AI-augmented review</h3>
+                    <p class="step-body">
+                        Code fragments and findings are passed to your local AI model, which
+                        refines descriptions, suggests fixes and generates minimal snippets.
+                    </p>
+                </div>
+                <div class="step-card">
+                    <div class="step-badge">Step 4</div>
+                    <h3 class="step-title">Visual summary & export</h3>
+                    <p class="step-body">
+                        You get a security score, severity breakdown, OWASP coverage and a
+                        machine-readable JSON/Markdown report, ready to be attached to a ticket or PR.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="analyzer">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-kicker">Live demo</div>
+                <h2 class="section-title">
+                    Try the AI-powered scanner right now.
+                </h2>
+                <p class="section-subtitle">
+                    Paste a public URL, run a scan and review the findings. All analysis happens on the
+                    backend you control – perfect for demos, internal tools or your thesis defense.
+                </p>
+            </div>
+
+            <form action="/parse#analyzer" method="post" class="url-form">
+                <input type="text" name="url" placeholder="https://example.com" required>
+                <button type="submit">Run security scan</button>
+            </form>
+
+            <div th:if="${error}">
+                <p class="error" th:text="${error}"></p>
+            </div>
+
+            <div th:if="${url}" class="workbench">
+                <div class="panel">
+                    <h2>Analysis target: <span th:text="${url}"></span></h2>
+
+                    <div class="toolbar">
+                        <form action="/analyze" method="post" id="analyzeForm">
+                            <input type="hidden" name="url" th:value="${url}">
+                            <textarea name="head" style="display:none" th:text="${head}"></textarea>
+                            <textarea name="body" style="display:none" th:text="${body}"></textarea>
+                            <textarea name="scripts" style="display:none" th:text="${scripts}"></textarea>
+                            <textarea name="styles" style="display:none" th:text="${styles}"></textarea>
+
+                            <button type="button" class="analyze-btn" id="analyzeBtn">Analyze (Security)</button>
+
+                            <select id="modeSelect"
+                                    style="margin-left:6px;padding:.35rem .5rem;border-radius:999px;border:1px solid var(--border-soft);font-size:.8rem;background:#020617;color:#fff;">
+                                <option value="FULL" selected>Full (AI + heuristics)</option>
+                                <option value="FAST">Fast (heuristics only)</option>
+                            </select>
+
+                            <button type="button" class="analyze-btn" id="exportJson">Export JSON</button>
+                            <button type="button" class="analyze-btn" id="exportMd">Export MD</button>
+                        </form>
+
+                        <div class="tabs" id="tabs">
+                            <button type="button" class="tab active" data-kind="HEAD">&lt;head&gt;</button>
+                            <button type="button" class="tab" data-kind="BODY">&lt;body&gt;</button>
+                            <button type="button" class="tab" data-kind="STYLES">&lt;style&gt;</button>
+                            <button type="button" class="tab" data-kind="SCRIPTS">&lt;script&gt;</button>
+                        </div>
+
+                        <label class="wrap-toggle">
+                            <input type="checkbox" id="wrapToggle">
+                            Wrap long lines
+                        </label>
+                    </div>
+
+                    <div class="code-pane active" data-kind="HEAD">
+                        <div class="block-title">HEAD fragments <small>(truncated for safety)</small></div>
+                        <pre><code class="language-html" th:text="${head}"></code></pre>
+                    </div>
+
+                    <div class="code-pane" data-kind="BODY">
+                        <div class="block-title">BODY fragments <small>(truncated for safety)</small></div>
+                        <pre><code class="language-html" th:text="${body}"></code></pre>
+                    </div>
+
+                    <div class="code-pane" data-kind="STYLES">
+                        <div class="block-title">Inline CSS (STYLES) <small>(truncated for safety)</small></div>
+                        <pre><code class="language-css" th:text="${styles}"></code></pre>
+                    </div>
+
+                    <div class="code-pane" data-kind="SCRIPTS">
+                        <div class="block-title">Inline JS + script src list (SCRIPTS) <small>(truncated for safety)</small></div>
+                        <pre><code class="language-javascript" th:text="${scripts}"></code></pre>
+                    </div>
+                </div>
+
+                <div class="panel sidebar">
+                    <div class="header">
+                        <h2 style="margin:0">Detected vulnerabilities</h2>
+                        <span class="counter" id="counter">0</span>
+                    </div>
+
+                    <div class="filters" id="filters">
+                        <button type="button" class="filter active" data-filter="AUTO">Follow active block</button>
+                        <button type="button" class="filter" data-filter="HEAD">HEAD</button>
+                        <button type="button" class="filter" data-filter="BODY">BODY</button>
+                        <button type="button" class="filter" data-filter="STYLES">STYLES</button>
+                        <button type="button" class="filter" data-filter="SCRIPTS">SCRIPTS</button>
+                        <button type="button" class="filter" data-filter="ALL">All</button>
+                    </div>
+
+                    <ul class="issues" id="issuesList"></ul>
+
+                    <div class="notice" id="emptyNotice" style="margin-top:8px; display:none">
+                        No vulnerabilities have been reported yet. Run the analysis or try a smaller page.
+                    </div>
+
+                    <div id="advicePanel" class="advice" style="margin-top:8px">
+                        <h3>Tips for the active section</h3>
+                        <div class="empty">Run the analysis to see AI-powered recommendations here.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel" id="analyticsPanel" style="margin-top:12px; display:none;">
+                <h2>Security analytics</h2>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Security score</div>
+                        <div class="metric-value">
+                            <span id="scoreValue">–</span>
+                            <span class="metric-sub" id="gradeValue"></span>
+                        </div>
+                        <div class="metric-sub" id="scoreComment"></div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-label">Issues by severity</div>
+                        <div class="metric-value">
+                            <span id="highCount">0</span> H /
+                            <span id="mediumCount">0</span> M /
+                            <span id="lowCount">0</span> L
+                        </div>
+                        <div class="metric-sub">
+                            Total: <span id="totalIssues">0</span>,
+                            High ratio: <span id="highRatio">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-label">Average severity</div>
+                        <div class="metric-value" id="avgSeverity">–</div>
+                        <div class="metric-sub">
+                            Script-related risk: <span id="scriptRiskRatio">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-label">OWASP Top 10 coverage</div>
+                        <div class="metric-value" id="owaspCount">0</div>
+                        <div class="metric-sub" id="owaspList">No mapped categories yet.</div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div>
+                        <h3>Issues by severity</h3>
+                        <canvas id="severityChart" height="180"></canvas>
+                    </div>
+                    <div>
+                        <h3>Issues by location</h3>
+                        <canvas id="locationChart" height="180"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel" id="summaryPanel" style="display:none; margin-top:12px;">
+                <h2>Analysis summary</h2>
+                <p><b>Summary:</b> <span id="summaryText"></span></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="who">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-kicker">Who is it for</div>
+                <h2 class="section-title">Built for modern engineering and security teams.</h2>
+                <p class="section-subtitle">
+                    Security Analyzer fits naturally into the developer workflow – from local experiments
+                    to CI pipelines and security reviews.
+                </p>
+            </div>
+            <div class="who-grid">
+                <div class="who-card">
+                    <div class="who-tag">For developers</div>
+                    <h3>Make security part of your code review</h3>
+                    <p>
+                        Run scans against feature branches, copy-paste vulnerable and fixed snippets
+                        into pull requests, and back your comments with OWASP-aligned reasoning.
+                    </p>
+                </div>
+                <div class="who-card">
+                    <div class="who-tag">For security teams</div>
+                    <h3>Prioritize based on real impact</h3>
+                    <p>
+                        Quickly triage front-end risk across multiple domains, identify recurring
+                        patterns, and export structured JSON for your existing dashboards.
+                    </p>
+                </div>
+                <div class="who-card">
+                    <div class="who-tag">For students & researchers</div>
+                    <h3>Perfect thesis & demo companion</h3>
+                    <p>
+                        Show end-to-end security analysis in your diploma project: parsing, heuristics,
+                        AI integration and reporting, all in a single, polished interface.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-kicker">Pricing</div>
+                <h2 class="section-title">Start free. Scale with your team.</h2>
+                <p class="section-subtitle">
+                    This is a reference pricing section – you can easily adapt it for a real SaaS or keep
+                    it as part of your thesis to show a productized vision.
+                </p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-name">Developer Playground</div>
+                    <div class="pricing-price">$0</div>
+                    <div class="pricing-note">For individual developers and students.</div>
+                    <ul class="pricing-features">
+                        <li>✓ Unlimited manual scans</li>
+                        <li>✓ JSON & Markdown export</li>
+                        <li>✓ Local LLM support (Ollama)</li>
+                        <li>– No CI integration</li>
+                    </ul>
+                    <a href="#analyzer" class="pricing-button secondary">Start scanning</a>
+                </div>
+                <div class="pricing-card pricing-popular">
+                    <div class="pricing-badge">Most popular</div>
+                    <div class="pricing-name">Team Edition</div>
+                    <div class="pricing-price">$39 / month</div>
+                    <div class="pricing-note">For small product & security teams.</div>
+                    <ul class="pricing-features">
+                        <li>✓ Everything in Developer Playground</li>
+                        <li>✓ CI-ready JSON output</li>
+                        <li>✓ Slack / email notifications</li>
+                        <li>✓ Basic access control</li>
+                    </ul>
+                    <a href="#analyzer" class="pricing-button">Talk to sales (demo)</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-name">Enterprise</div>
+                    <div class="pricing-price">Let’s talk</div>
+                    <div class="pricing-note">For regulated industries and large orgs.</div>
+                    <ul class="pricing-features">
+                        <li>✓ Dedicated deployment</li>
+                        <li>✓ SSO & audit logging</li>
+                        <li>✓ Custom OWASP / PCI mappings</li>
+                        <li>✓ Priority support & SLAs</li>
+                    </ul>
+                    <a href="#analyzer" class="pricing-button secondary">Contact us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <div class="container">
+            <div class="section-head">
+                <div class="section-kicker">FAQ</div>
+                <h2 class="section-title">Frequently asked questions</h2>
+                <p class="section-subtitle">
+                    Here are some of the most common questions about how Security Analyzer works
+                    and how it can be used in real-world environments.
+                </p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-q">Is this a production-ready SaaS or a thesis project?</div>
+                    <div class="faq-a">
+                        The current version is designed as a fully functional prototype suitable for a diploma
+                        project and internal use. The UI, analytics and report structure are intentionally close
+                        to a real SaaS product so you can evolve it later.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Does it support single-page applications (SPA) rendered by JavaScript?</div>
+                    <div class="faq-a">
+                        The scanner analyzes the HTML returned by the server. If your SPA renders critical content
+                        only on the client, some vulnerabilities may not be visible yet. A future extension could run
+                        a headless browser before analysis.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Is AI required for the scanner to work?</div>
+                    <div class="faq-a">
+                        No. You can run a fast, heuristics-only mode without AI, which still detects a large number
+                        of common misconfigurations. AI adds deeper reasoning, better descriptions and code examples.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">Can I integrate this with CI/CD?</div>
+                    <div class="faq-a">
+                        Yes. The backend exposes a JSON payload that can be consumed by pipelines. You can also
+                        save scans to history and export reports to attach them to pull requests or tickets.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div class="loader-overlay" id="loaderOverlay" aria-hidden="true">
+    <div class="loader" role="alert" aria-live="assertive">
+        <div class="donut" aria-hidden="true"></div>
+        <h3>Analyzing page…</h3>
+        <p id="loaderHint">This may take a few seconds depending on your model.</p>
+        <div class="progress-wrap">
+            <div class="progress-bar" aria-label="Analysis progress">
+                <i id="progressFill" style="width:0%"></i>
+            </div>
+            <div class="progress-meta">
+                <span id="progressText">0%</span>
+                <span id="progressStage">Preparing</span>
+            </div>
+        </div>
+
+        <button type="button"
+                class="analyze-btn"
+                id="cancelAnalysisBtn"
+                style="margin-top:8px;">
+            Cancel analysis
+        </button>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="footer-inner">
+            <div>© <span th:text="${#dates.format(#dates.createNow(),'yyyy')}">2025</span> Security Analyzer. Built for developers.</div>
+            <div class="footer-links">
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+                <a href="/history">Scan history</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const tabs = document.getElementById('tabs');
+    const panes = document.querySelectorAll('.code-pane');
+    const issuesList = document.getElementById('issuesList');
+    const counter = document.getElementById('counter');
+    const filters = document.getElementById('filters');
+    const wrapToggle = document.getElementById('wrapToggle');
+    const leftPanel = document.querySelector('.workbench .panel');
+    const advicePanel = document.getElementById('advicePanel');
+    const overlay = document.getElementById('loaderOverlay');
+    const fill = document.getElementById('progressFill');
+    const text = document.getElementById('progressText');
+    const stage = document.getElementById('progressStage');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+    const jsonBtn = document.getElementById('exportJson');
+    const mdBtn = document.getElementById('exportMd');
+    const emptyNotice = document.getElementById('emptyNotice');
+    const summaryPanel = document.getElementById('summaryPanel');
+    const summaryText = document.getElementById('summaryText');
+    const analyzeForm = document.getElementById('analyzeForm');
+    const cancelBtn = document.getElementById('cancelAnalysisBtn');
+
+    let activeKind = 'HEAD';
+    let mode = 'AUTO';
+    window.__lastDto = null;
+
+    let severityChart = null;
+    let locationChart = null;
+
+    let currentES = null;
+    let hardTimer = null;
+
+    if (analyzeForm) {
+        analyzeForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+        });
+    }
+
+    function escapeHtml(s){
+        return (s||'').replace(/[&<>"']/g, function(m){
+            return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m];
+        });
+    }
+    function normalizeLocation(loc){
+        const v = String(loc||'').toUpperCase();
+        return (['HEAD','BODY','SCRIPTS','STYLES','URL'].includes(v)) ? v : 'BODY';
+    }
+    function normalizeSeverity(sev){
+        const v = String(sev||'').toUpperCase();
+        return (['HIGH','MEDIUM','LOW'].includes(v)) ? v : 'LOW';
+    }
+    function showLoader(label){
+        if (!overlay) return;
+        overlay.style.display='flex';
+        overlay.setAttribute('aria-hidden','false');
+        updateProgress(0,label||'Preparing');
+    }
+    function hideLoader(){
+        if (!overlay) return;
+        overlay.style.display='none';
+        overlay.setAttribute('aria-hidden','true');
+    }
+    function updateProgress(v, label){
+        if (!fill || !text) return;
+        fill.style.width = v + '%';
+        text.textContent = Math.floor(v) + '%';
+        if(label && stage) stage.textContent = label;
+    }
+
+    function setActiveTab(kind){
+        activeKind = kind;
+        if (!tabs) return;
+        var tabButtons = tabs.querySelectorAll('.tab');
+        tabButtons.forEach(function(b){
+            b.classList.toggle('active', b.getAttribute('data-kind') === kind);
+        });
+        panes.forEach(function(p){
+            p.classList.toggle('active', p.getAttribute('data-kind') === kind);
+        });
+        Prism.highlightAll();
+        applyFilter();
+        updateAdvice();
+    }
+    function setFilter(f){
+        mode = f;
+        if (!filters) return;
+        var filterButtons = filters.querySelectorAll('.filter');
+        filterButtons.forEach(function(b){
+            b.classList.toggle('active', b.getAttribute('data-filter') === f);
+        });
+        applyFilter();
+        updateAdvice();
+    }
+
+    function copySiblingCode(btn){
+        var pre = btn.parentElement.querySelector('pre');
+        var code = pre ? pre.textContent.trim() : '';
+        if (!code || code === '<no example>'){
+            btn.textContent = "❌ No code";
+            setTimeout(function(){ btn.textContent="📋 Copy"; },1500);
+            return;
+        }
+        if (!navigator.clipboard || !navigator.clipboard.writeText){
+            btn.textContent = "❌ Unsupported";
+            setTimeout(function(){ btn.textContent="📋 Copy"; },1500);
+            return;
+        }
+        navigator.clipboard.writeText(code).then(function(){
+            btn.textContent = "✅ Copied";
+            setTimeout(function(){ btn.textContent="📋 Copy"; },1500);
+        }).catch(function(){
+            btn.textContent = "❌ Error";
+            setTimeout(function(){ btn.textContent="📋 Copy"; },1500);
+        });
+    }
+    window.copySiblingCode = copySiblingCode;
+
+    if (wrapToggle && leftPanel) {
+        wrapToggle.addEventListener('change', function(){
+            leftPanel.classList.toggle('soft-wrap', wrapToggle.checked);
+            Prism.highlightAll();
+        });
+    }
+
+    function renderResult(dto){
+        if (summaryPanel && summaryText){
+            summaryText.textContent = dto && dto.summary ? dto.summary : '';
+            summaryPanel.style.display = (dto && dto.summary) ? '' : 'none';
+        }
+
+        var analyticsPanel = document.getElementById('analyticsPanel');
+        if (analyticsPanel) {
+            if (!dto || !dto.issues || !dto.issues.length) {
+                analyticsPanel.style.display = 'none';
+            } else {
+                analyticsPanel.style.display = '';
+
+                var scoreValue = document.getElementById('scoreValue');
+                var gradeValue = document.getElementById('gradeValue');
+                var scoreComment = document.getElementById('scoreComment');
+                var highCountEl = document.getElementById('highCount');
+                var mediumCountEl = document.getElementById('mediumCount');
+                var lowCountEl = document.getElementById('lowCount');
+                var totalIssuesEl = document.getElementById('totalIssues');
+                var highRatioEl = document.getElementById('highRatio');
+                var avgSeverityEl = document.getElementById('avgSeverity');
+                var scriptRiskEl = document.getElementById('scriptRiskRatio');
+                var owaspCountEl = document.getElementById('owaspCount');
+                var owaspListEl = document.getElementById('owaspList');
+
+                var score = (dto && typeof dto.score === 'number') ? dto.score : 0;
+                var grade = dto && dto.grade ? dto.grade : '';
+                var total = (dto && typeof dto.totalIssues === 'number')
+                    ? dto.totalIssues
+                    : (dto && dto.issues ? dto.issues.length : 0);
+                var high = dto && typeof dto.highCount === 'number' ? dto.highCount : 0;
+                var medium = dto && typeof dto.mediumCount === 'number' ? dto.mediumCount : 0;
+                var low = dto && typeof dto.lowCount === 'number' ? dto.lowCount : 0;
+                var highRatio = dto && typeof dto.highRatio === 'number' ? dto.highRatio : 0;
+                var avgSeverity = dto && typeof dto.avgSeverity === 'number' ? dto.avgSeverity : 0;
+                var scriptRisk = dto && typeof dto.scriptRiskRatio === 'number' ? dto.scriptRiskRatio : 0;
+                var owaspCategories = (dto && dto.owaspCategories && dto.owaspCategories.length)
+                    ? dto.owaspCategories
+                    : [];
+
+                if (scoreValue) scoreValue.textContent = score;
+                if (gradeValue) gradeValue.textContent = grade ? " (" + grade + ")" : '';
+
+                if (scoreComment) {
+                    var msg = "Overall risk is moderate.";
+                    if (score >= 90) msg = "The site looks secure. Only minor findings.";
+                    else if (score >= 75) msg = "Good security level with some improvements needed.";
+                    else if (score >= 60) msg = "Acceptable, but several issues should be fixed.";
+                    else if (score >= 40) msg = "High risk. Fix critical issues as soon as possible.";
+                    else msg = "Very high risk. Do not ship this to production.";
+                    scoreComment.textContent = msg;
+                }
+
+                if (highCountEl) highCountEl.textContent = high;
+                if (mediumCountEl) mediumCountEl.textContent = medium;
+                if (lowCountEl) lowCountEl.textContent = low;
+                if (totalIssuesEl) totalIssuesEl.textContent = total;
+                if (highRatioEl) highRatioEl.textContent = Math.round(highRatio * 100) + "%";
+                if (avgSeverityEl) avgSeverityEl.textContent = avgSeverity.toFixed(2);
+                if (scriptRiskEl) scriptRiskEl.textContent = Math.round(scriptRisk * 100) + "%";
+
+                if (owaspCountEl) owaspCountEl.textContent = owaspCategories.length;
+                if (owaspListEl) {
+                    if (owaspCategories.length) {
+                        owaspListEl.textContent = owaspCategories.join(', ');
+                    } else {
+                        owaspListEl.textContent = 'No OWASP categories detected.';
+                    }
+                }
+
+                drawCharts(dto);
+            }
+        }
+
+        if (!issuesList) return;
+        issuesList.innerHTML = '';
+        var rawIssues = dto && dto.issues ? dto.issues : [];
+        var issues = Array.isArray(rawIssues) ? rawIssues.map(function(x){
+            return {
+                severity: normalizeSeverity(x.severity),
+                location: normalizeLocation(x.location),
+                owasp_top10: x.owasp_top10 || '',
+                description: x.description || '',
+                recommendation: x.recommendation || '',
+                codeExample: x.codeExample || '',
+                fixedExample: x.fixedExample || ''
+            };
+        }) : [];
+
+        if (emptyNotice) {
+            emptyNotice.style.display = issues.length ? 'none' : '';
+        }
+
+        if (issues.length){
+            issues.forEach(function(it){
+                var li = document.createElement('li');
+                li.className = 'issue';
+                li.setAttribute('data-location', it.location);
+                li.innerHTML =
+                    '<div class="meta">' +
+                    '<span class="sev" data-s="' + it.severity + '">' + it.severity + '</span>' +
+                    '<span>•</span>' +
+                    '<span>' + it.location + '</span>' +
+                    '<span>•</span>' +
+                    '<span>' + escapeHtml(it.owasp_top10) + '</span>' +
+                    '</div>' +
+                    '<p class="desc">' + escapeHtml(it.description) + '</p>' +
+                    '<p class="rec"><b>Fix:</b> <span>' + escapeHtml(it.recommendation) + '</span></p>' +
+                    '<details style="margin-top:6px">' +
+                    '  <summary>Show examples</summary>' +
+                    '  <div style="margin-top:6px">' +
+                    '    <div><b>Vulnerable:</b></div>' +
+                    '    <pre><code class="language-html">' + escapeHtml(it.codeExample || '<no example>') + '</code></pre>' +
+                    '    <button class="copy-btn" onclick="copySiblingCode(this)">📋 Copy</button>' +
+                    '  </div>' +
+                    '  <div style="margin-top:8px">' +
+                    '    <div><b>Fixed:</b></div>' +
+                    '    <pre><code class="language-html">' + escapeHtml(it.fixedExample || '<no example>') + '</code></pre>' +
+                    '    <button class="copy-btn" onclick="copySiblingCode(this)">📋 Copy</button>' +
+                    '  </div>' +
+                    '</details>';
+                issuesList.appendChild(li);
+            });
+            Prism.highlightAll();
+        }
+
+        window.__lastDto = { };
+        for (var k in dto){ if (Object.prototype.hasOwnProperty.call(dto,k)) window.__lastDto[k] = dto[k]; }
+        window.__lastDto.issues = issues;
+        applyFilter();
+        updateAdvice();
+    }
+
+    function drawCharts(dto){
+        var sevCanvas = document.getElementById('severityChart');
+        var locCanvas = document.getElementById('locationChart');
+        if (!sevCanvas || !locCanvas) return;
+
+        var sevCtx = sevCanvas.getContext('2d');
+        var locCtx = locCanvas.getContext('2d');
+
+        var high   = dto && typeof dto.highCount   === 'number' ? dto.highCount   : 0;
+        var medium = dto && typeof dto.mediumCount === 'number' ? dto.mediumCount : 0;
+        var low    = dto && typeof dto.lowCount    === 'number' ? dto.lowCount    : 0;
+
+        var byLocation = dto && dto.byLocation ? dto.byLocation : {};
+        var locLabels  = Object.keys(byLocation);
+        var locData    = locLabels.map(function(k){ return byLocation[k]; });
+
+        if (severityChart) { severityChart.destroy(); }
+        if (locationChart) { locationChart.destroy(); }
+
+        severityChart = new Chart(sevCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['HIGH', 'MEDIUM', 'LOW'],
+                datasets: [{
+                    data: [high, medium, low],
+                    backgroundColor: ['#ef4444', '#f97316', '#22c55e']
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: { position: 'bottom', labels:{color:'#374151'} }
+                }
+            }
+        });
+
+        locationChart = new Chart(locCtx, {
+            type: 'bar',
+            data: {
+                labels: locLabels,
+                datasets: [{
+                    label: 'Issues',
+                    data: locData,
+                    backgroundColor: '#3b82f6'
+                }]
+            },
+            options: {
+                scales: {
+                    x: { title: { display: true, text: 'Location', color:'#4b5563' }, ticks:{color:'#4b5563'} },
+                    y: { beginAtZero: true, title: { display: true, text: 'Count', color:'#4b5563' }, ticks:{color:'#4b5563'} }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+    }
+
+    function applyFilter(){
+        if (!issuesList) return;
+        var want = (mode==='AUTO') ? activeKind.toUpperCase()
+            : (mode==='ALL') ? 'ALL'
+                : mode.toUpperCase();
+
+        var shown = 0;
+        var items = issuesList.querySelectorAll('.issue');
+        items.forEach(function(li){
+            var loc = (li.getAttribute('data-location') || '').toUpperCase();
+            var visible = (want==='ALL') || (loc === want);
+            li.style.display = visible ? '' : 'none';
+            if(visible) shown++;
+        });
+        if (counter) counter.textContent = String(shown);
+    }
+
+    function updateAdvice(){
+        var host = advicePanel;
+        if (!host) return;
+        host.innerHTML = '<h3>Tips for the active section</h3>';
+
+        var dto = window.__lastDto;
+        if (!dto || !dto.issues || !dto.issues.length){
+            host.insertAdjacentHTML('beforeend',
+                '<div class="empty">Run the analysis to see AI-powered recommendations here.</div>');
+            return;
+        }
+
+        var want = (mode==='AUTO') ? activeKind.toUpperCase()
+            : (mode==='ALL') ? null
+                : mode.toUpperCase();
+
+        var list = dto.issues.filter(function(i){
+            if (!want) return true;
+            return String(i.location||'').toUpperCase() === want;
+        });
+
+        if (!list.length){
+            host.insertAdjacentHTML('beforeend',
+                '<div class="empty">No recommendations for this section yet.</div>');
+            return;
+        }
+
+        list.forEach(function(i){
+            host.insertAdjacentHTML('beforeend',
+                '<div class="tip">' +
+                '  <div class="meta">' + escapeHtml(i.owasp_top10 || '') +
+                ' • <b>' + escapeHtml(i.severity || '') + '</b></div>' +
+                '  <div class="txt">' + escapeHtml(i.recommendation || '') + '</div>' +
+                '</div>');
+        });
+    }
+
+    if (cancelBtn) {
+        cancelBtn.addEventListener('click', function(){
+            if (hardTimer) {
+                clearTimeout(hardTimer);
+                hardTimer = null;
+            }
+            if (currentES) {
+                try { currentES.close(); } catch(e){}
+                currentES = null;
+            }
+            hideLoader();
+            alert('Analysis cancelled.');
+        });
+    }
+
+    if (analyzeBtn){
+        analyzeBtn.addEventListener('click', function(e){
+            e.preventDefault();
+            e.stopPropagation();
+
+            if (hardTimer) {
+                clearTimeout(hardTimer);
+                hardTimer = null;
+            }
+            if (currentES) {
+                try { currentES.close(); } catch(e){}
+                currentES = null;
+            }
+
+            var urlHidden   = document.querySelector('#analyzeForm input[name="url"]');
+            var url = urlHidden && urlHidden.value ? urlHidden.value : '';
+
+            var headEl    = document.querySelector('textarea[name="head"]');
+            var bodyEl    = document.querySelector('textarea[name="body"]');
+            var scriptsEl = document.querySelector('textarea[name="scripts"]');
+            var stylesEl  = document.querySelector('textarea[name="styles"]');
+
+            var head    = headEl ? headEl.value : '';
+            var body    = bodyEl ? bodyEl.value : '';
+            var scripts = scriptsEl ? scriptsEl.value : '';
+            var styles  = stylesEl ? stylesEl.value : '';
+
+            var modeSelect   = document.getElementById('modeSelect');
+            var analysisMode = modeSelect ? modeSelect.value : 'FULL';
+
+            try {
+                showLoader(analysisMode === 'FAST'
+                    ? 'Fast analysis (heuristics only)…'
+                    : 'Full analysis (AI + heuristics)…');
+
+                var fd = new FormData();
+                fd.append('url', url);
+                fd.append('head', head);
+                fd.append('body', body);
+                fd.append('scripts', scripts);
+                fd.append('styles', styles);
+                fd.append('mode', analysisMode);
+
+                fetch('/analyze/payload', { method: 'POST', body: fd })
+                    .then(function(resp){
+                        if (!resp.ok) {
+                            hideLoader();
+                            alert('Failed to send data for analysis');
+                            return null;
+                        }
+                        return resp.json();
+                    })
+                    .then(function(data){
+                        if (!data) return;
+                        var key = data.key;
+                        if (!key) {
+                            hideLoader();
+                            alert('Server did not return an analysis key');
+                            return;
+                        }
+
+                        updateProgress(10,'Parsing & preparing payload');
+
+                        currentES = new EventSource('/analyze/stream?key=' + encodeURIComponent(key));
+
+                        hardTimer = setTimeout(function(){
+                            alert('AI did not respond in time. Make sure your model is running and loaded.');
+                            try { if (currentES) currentES.close(); } catch(e){}
+                            currentES = null;
+                            hideLoader();
+                        }, 480000);
+
+                        currentES.onmessage = function(ev){
+                            var d = ev.data || '';
+                            if (d.indexOf('stage: parsing') === 0)        updateProgress(20,'Parsing');
+                            else if (d.indexOf('stage: prompt') === 0)   updateProgress(40,'Building AI prompt');
+                            else if (d.indexOf('stage: ai_call') === 0)  updateProgress(70,'Waiting for AI response');
+                            else if (d.indexOf('stage: done') === 0)     updateProgress(90,'Post-processing');
+                            else if (d.indexOf('result: ') === 0) {
+                                if (hardTimer) {
+                                    clearTimeout(hardTimer);
+                                    hardTimer = null;
+                                }
+                                try {
+                                    var jsonStr = d.substring(8);
+                                    var dto = JSON.parse(jsonStr);
+                                    renderResult(dto);
+                                    updateProgress(100,'Done');
+                                } catch(e){
+                                    console.error(e);
+                                    alert('Error processing result JSON');
+                                }
+                                try { if (currentES) currentES.close(); } catch(e){}
+                                currentES = null;
+                                setTimeout(hideLoader, 250);
+                            } else if (d.indexOf('error: ') === 0) {
+                                if (hardTimer) {
+                                    clearTimeout(hardTimer);
+                                    hardTimer = null;
+                                }
+                                alert(d.substring(7));
+                                try { if (currentES) currentES.close(); } catch(e){}
+                                currentES = null;
+                                hideLoader();
+                            }
+                        };
+
+                        currentES.onerror = function(){
+                            if (hardTimer) {
+                                clearTimeout(hardTimer);
+                                hardTimer = null;
+                            }
+                            try { if (currentES) currentES.close(); } catch(e){}
+                            currentES = null;
+                            hideLoader();
+                        };
+                    })
+                    .catch(function(e){
+                        hideLoader();
+                        alert('Error starting analysis: ' + (e && e.message ? e.message : e));
+                    });
+
+            } catch (e) {
+                hideLoader();
+                alert('Error starting analysis: ' + (e && e.message ? e.message : e));
+            }
+        });
+    }
+
+    if (jsonBtn){
+        jsonBtn.onclick = function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            if (!window.__lastDto) {
+                alert('No data to export yet. Run the analysis first.');
+                return;
+            }
+            var blob = new Blob([JSON.stringify(window.__lastDto, null, 2)], {type:'application/json'});
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'security-report.json';
+            a.click();
+            URL.revokeObjectURL(a.href);
+        };
+    }
+    if (mdBtn){
+        mdBtn.onclick = function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            if (!window.__lastDto) {
+                alert('No data to export yet. Run the analysis first.');
+                return;
+            }
+            var md = dtoToMarkdown(window.__lastDto);
+            var blob = new Blob([md], {type:'text/markdown'});
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'security-report.md';
+            a.click();
+            URL.revokeObjectURL(a.href);
+        };
+    }
+    function dtoToMarkdown(dto){
+        var out = '# Security Analyzer Report\n\n**Summary:** ' + (dto.summary || '') + '\n\n';
+        if (dto.issues && dto.issues.length){
+            dto.issues.forEach(function(i, idx){
+                out += '## ' + (idx+1) + '. ' + (i.severity||'') + ' — ' + (i.location||'') + ' — ' + (i.owasp_top10||'') + '\n';
+                out += '**Description:** ' + (i.description||'') + '\n\n';
+                out += '**Recommendation:** ' + (i.recommendation||'') + '\n\n';
+                out += '**Vulnerable snippet:**\n\n```html\n' + (i.codeExample||'') + '\n```\n\n';
+                out += '**Fixed snippet:**\n\n```html\n' + (i.fixedExample||'') + '\n```\n\n';
+            });
+        } else {
+            out += '_No issues returned._\n';
+        }
+        return out;
+    }
+
+    if (tabs){
+        tabs.addEventListener('click', function(e){
+            var b = e.target.closest('.tab');
+            if(!b) return;
+            setActiveTab(b.getAttribute('data-kind'));
+        });
+    }
+    if (filters){
+        filters.addEventListener('click', function(e){
+            var b = e.target.closest('.filter');
+            if(!b) return;
+            setFilter(b.getAttribute('data-filter'));
+        });
+    }
+    setActiveTab('HEAD');
+    setFilter('AUTO');
+</script>
+</body>
+</html>

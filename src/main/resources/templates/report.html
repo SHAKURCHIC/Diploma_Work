@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Отчёт анализа</title>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff;padding-top:64px;}
+        .container{max-width:900px;margin:0 auto;padding:16px;}
+        a{color:#1677ff;text-decoration:none}
+        a:hover{text-decoration:underline}
+        .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.78rem;font-weight:600}
+        .sev-high{background:#fff1f0;color:#cf1322}
+        .sev-medium{background:#fff7e6;color:#d46b08}
+        .sev-low{background:#f6ffed;color:#389e0d}
+        .sev-none{background:#f5f5f5;color:#555}
+        pre{background:#f7f7f7;border-radius:8px;padding:10px;overflow:auto;font-size:.85rem}
+        .meta{font-size:.9rem;color:#555;margin-bottom:6px}
+
+        :root{ --border:#e8e8e8; }
+
+        .site-header{
+            position:fixed;
+            top:0;
+            left:0;
+            right:0;
+            z-index:1000;
+            background:#fff;
+            border-bottom:1px solid var(--border);
+        }
+        .topbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:12px;
+        }
+        .logo{
+            font-weight:600;
+            font-size:1.05rem;
+            display:flex;
+            align-items:center;
+            gap:6px;
+        }
+        .nav{
+            display:flex;
+            gap:8px;
+            flex-wrap:wrap;
+        }
+        .nav-link{
+            text-decoration:none;
+            font-size:.9rem;
+            padding:6px 10px;
+            border-radius:999px;
+            border:1px solid transparent;
+            color:#333;
+        }
+        .nav-link:hover{
+            border-color:var(--border);
+            background:#f5f5f5;
+        }
+        .nav-link-active{
+            border-color:var(--border);
+            background:#f5f5f5;
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container">
+        <div class="topbar">
+            <div class="logo">🛡 Security Analyzer</div>
+            <nav class="nav">
+                <a href="/" class="nav-link">Главная</a>
+                <a href="/#analyzer" class="nav-link">Сканер</a>
+                <a href="/history" class="nav-link nav-link-active">История</a>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <p><a href="/history">← Назад к истории</a></p>
+
+        <h1>Отчёт анализа</h1>
+
+        <div class="meta">
+            <div><b>ID:</b> <span th:text="${scan.id}"></span></div>
+            <div><b>URL:</b> <span th:text="${scan.url}"></span></div>
+            <div><b>Дата:</b> <span th:text="${#temporals.format(scan.scannedAt, 'yyyy-MM-dd HH:mm:ss')}"></span></div>
+            <div>
+                <b>Риск:</b>
+                <span th:switch="${scan.riskLevel}">
+          <span th:case="'HIGH'"   class="badge sev-high">HIGH</span>
+          <span th:case="'MEDIUM'" class="badge sev-medium">MEDIUM</span>
+          <span th:case="'LOW'"    class="badge sev-low">LOW</span>
+          <span th:case="*"        class="badge sev-none" th:text="${scan.riskLevel}">NONE</span>
+        </span>
+            </div>
+            <div>
+                <b>Issues (H/M/L):</b>
+                <span th:text="${scan.highCount} + ' / ' + ${scan.mediumCount} + ' / ' + ${scan.lowCount}"></span>
+            </div>
+        </div>
+
+        <h2>Сводка</h2>
+        <p th:text="${scan.summary}">Нет сводки</p>
+
+        <h2>Полный JSON отчёта</h2>
+        <pre th:text="${scan.rawJson}"></pre>
+    </div>
+</main>
+</body>
+</html>
